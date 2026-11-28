@@ -399,6 +399,7 @@ function vidSync(n) { Object.values(vSync).forEach(f => f(n)); }
 W(5).innerHTML = `<h2 class="script"></h2><p class="sub"></p><div class="disc" id="disc"><img id="discImg" alt=""></div><div class="music glass"><p id="pp" class="script"></p><p id="sn" class="hand" style="font-size:1.6rem;margin:0 0 4px"></p><div style="position:absolute;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none"><div id="spEmbed"></div></div><div class="ctl"><div class="eq" id="eqL"><i></i><i></i><i></i><i></i></div><button id="playBtn" aria-label="Play or pause"><svg class="iplay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ip" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="eq" id="eqR"><i></i><i></i><i></i><i></i></div></div><p class="hintp" id="ph">tap to play</p></div>`;
 set(W(5), "h2", C.musicTitle, "musicTitle"); $("pp").textContent = C.playPrompt; $("pp").dataset.k = "playPrompt";
 $("sn").textContent = "♫ " + C.songName + " ♫"; Object.assign($("sn").dataset, { k: "songName", pre: "♫ ", post: " ♫" });
+if (window.__EDITOR && !C.songUrl && !C.songAudio) $("ph").textContent = "Tap Edit, then tap the song name to add your song";
 let spCtl=null,spPlaying=false;
 const playUI=on=>{$("playBtn").classList.toggle("on",on);$("eqL").classList.toggle("on",on);$("eqR").classList.toggle("on",on);$("ph").textContent=on?"playing for you 💗":"tap to play";$("disc").style.animationPlayState=on?"running":"paused"};
 (function(){const m=/track\/([A-Za-z0-9]+)/.exec(C.songUrl);if(!m)return;
@@ -589,7 +590,7 @@ $("replay").onclick = () => go(0);
 
 /* ---------- navigation between pages ---------- */
 const N = 10; let cur = 0;
-const ON = [1, 1, 1, 1, !!C.videoSrc, !!(C.songUrl || C.songAudio), C.wishes.length > 0, !!C.video2Src, 1, 1];   // pages left empty in config.js are skipped
+const ON = [1, 1, 1, 1, !!C.videoSrc, !!(C.songUrl || C.songAudio || window.__EDITOR), C.wishes.length > 0 || !!window.__EDITOR, !!C.video2Src, 1, 1];   // pages left empty in config.js are skipped
 const SHOWN = ON.map((v, i) => v ? i : -1).filter(i => i >= 0);
 $("dots").innerHTML = "<i></i>".repeat(SHOWN.length);
 function go(n) {
@@ -624,6 +625,7 @@ window.__SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;   // pristi
       CARD_CONFIG.songAudio=f?URL.createObjectURL(f):"";
     }catch(e){CARD_CONFIG.songAudio=""}
   }
+  window.__EDITOR=true;   // the customizable template shows every slide; a downloaded card hides empty ones
   var m=document.createElement("script");m.textContent=document.getElementById("main").textContent;document.body.append(m);
   var e=document.createElement("script");e.src="editor.js";document.body.append(e);   // remove these two lines to turn the customizer off
 })();
