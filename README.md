@@ -2,7 +2,7 @@
 
 An interactive birthday card for the web: blow out the candles, develop polaroids, flip wish cards, grow a heart tree and more. It works on phones and needs no coding or installs.
 
-Live card: https://YOUR-USERNAME.github.io/birthday-card/
+Live card: https://djsara22.github.io/birthday-card-template/
 
 ## What's inside
 Welcome page, birthday cake with candles, polaroid camera, photo scrapbook, music, flip-card wishes, a growing heart tree, and a finale with tap-to-send hearts. Pages left empty (videos, wishes) are skipped in a downloaded card.
