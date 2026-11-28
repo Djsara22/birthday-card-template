@@ -13,3 +13,6 @@ What is in place:
 Do not commit secrets (`.env`, keys) to this repo; `.gitignore` already excludes them. Anything in a public repo, including photos, is public.
 
 To report a problem, open a GitHub issue without including private details.
+
+## If you add a backend later
+Keep secret keys on the server only (never in the page or the repo), turn on row-level security with owner policies for every table you expose, keep the Supabase service role key out of the browser, rate-limit by user and IP, store uploads outside the web root under random names with size and type limits, serve private files through expiring links, and show visitors friendly errors while logging details on the server.

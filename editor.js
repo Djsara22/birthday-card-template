@@ -19,6 +19,10 @@
   const SPOTIFY = /^https:\/\/open\.spotify\.com\/(intl-[a-z]{2}\/)?track\/[A-Za-z0-9]+/;
   const IMG_MAX = 15e6, AUDIO_MAX = 10e6;
   let editing = false, reload = false, last = null, saveTimer;
+  // unexpected errors: friendly message for the person, technical details only in the browser console
+  const friendly = "Something went wrong. Your changes are kept in this browser, so try reloading the page.";
+  window.addEventListener("error", e => { console.error(e.error || e.message); note(friendly); });
+  window.addEventListener("unhandledrejection", e => { console.error(e.reason); note(friendly); });
 
   const css = document.createElement("style");
   css.textContent = `
@@ -146,10 +150,9 @@
     addBtn.style.display = k && C[k].length < SCHEMA[k].max ? "" : "none";
     if (k) addBtn.textContent = "Add " + SCHEMA[k].label.toLowerCase();
   }
-  // pages with no content are skipped for viewers, but stay reachable while editing so you can fill them in
+  // the template always shows the song and wishes slides so they can be filled in; a downloaded card hides them if empty
   function syncPages() {
-    ON[5] = editing || C.songUrl || C.songAudio ? 1 : 0;
-    ON[6] = editing || C.wishes.length ? 1 : 0;
+    ON[5] = 1; ON[6] = 1;
     SHOWN.length = 0; ON.forEach((v, i) => v && SHOWN.push(i));
     $("dots").innerHTML = "<i></i>".repeat(SHOWN.length);
     [...$("dots").children].forEach((x, i) => x.classList.toggle("on", i === SHOWN.indexOf(cur)));
